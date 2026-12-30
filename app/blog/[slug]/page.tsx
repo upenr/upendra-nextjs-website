@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
-import { Suspense, cache } from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CustomMDX } from 'app/components/mdx';
-import { getViewsCount } from 'app/db/queries';
 import { getBlogPosts } from 'app/db/blog';
-import ViewCounter from '../view-counter';
-import { increment } from 'app/db/actions';
-import { unstable_noStore as noStore } from 'next/cache';
+import { site } from 'content/site';
+import { Fade } from 'app/components/ui';
+import { pageMetadata } from 'app/lib/metadata';
+import { formatDate, readingMinutes } from 'app/lib/posts';
+
+export function generateStaticParams() {
+  return getBlogPosts().map((post) => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -22,64 +26,15 @@ export async function generateMetadata({
     summary: description,
     image,
   } = post.metadata;
-  let ogImage = image
-    ? `https://upenr.vercel.app${image}`
-    : `https://upenr.vercel.app/og?title=${title}`;
 
-  return {
+  return pageMetadata({
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      type: 'article',
-      publishedTime,
-      url: `https://upenr.vercel.app/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
-}
-
-function formatDate(date: string) {
-  noStore();
-  let currentDate = new Date().getTime();
-  if (!date.includes('T')) {
-    date = `${date}T00:00:00`;
-  }
-  let targetDate = new Date(date).getTime();
-  let timeDifference = Math.abs(currentDate - targetDate);
-  let daysAgo = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
-  
-  let fullDate = new Date(date).toLocaleString('en-us', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    publishedTime,
+    image: image ? `${site.url}${image}` : undefined,
   });
-
-  if (daysAgo < 1) {
-    return 'Today';
-  } else if (daysAgo < 7) {
-    return `${fullDate} (${daysAgo}d ago)`;
-  } else if (daysAgo < 30) {
-    const weeksAgo = Math.floor(daysAgo / 7)
-    return `${fullDate} (${weeksAgo}w ago)`;
-  } else if (daysAgo < 365) {
-    const monthsAgo = Math.floor(daysAgo / 30)
-    return `${fullDate} (${monthsAgo}mo ago)`;
-  } else {
-    const yearsAgo = Math.floor(daysAgo / 365)
-    return `${fullDate} (${yearsAgo}y ago)`;
-  }
 }
 
 export default function Blog({ params }) {
@@ -90,7 +45,7 @@ export default function Blog({ params }) {
   }
 
   return (
-    <section>
+    <Fade as="article">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -103,40 +58,32 @@ export default function Blog({ params }) {
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
             image: post.metadata.image
-              ? `https://upenr.vercel.app${post.metadata.image}`
-              : `https://upenr.vercel.app/og?title=${post.metadata.title}`,
-            url: `https://upenr.vercel.app/blog/${post.slug}`,
+              ? `${site.url}${post.metadata.image}`
+              : `${site.url}/og?title=${encodeURIComponent(post.metadata.title)}`,
+            url: `${site.url}/blog/${post.slug}`,
             author: {
               '@type': 'Person',
-              name: 'Upendra Rajan',
+              name: site.name,
             },
           }),
         }}
       />
-      <h1 className="title font-medium text-2xl tracking-tighter max-w-[650px]">
+      <Link href="/writing" className="text-sm text-muted hover:text-fg">
+        <span aria-hidden="true">← </span>Writing
+      </Link>
+      <h1 className="title mt-8 max-w-[40rem] font-serif text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
         {post.metadata.title}
       </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm max-w-[650px]">
-        <Suspense fallback={<p className="h-5" />}>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {formatDate(post.metadata.publishedAt)}
-          </p>
-        </Suspense>
-        <Suspense fallback={<p className="h-5" />}>
-          <Views slug={post.slug} />
-        </Suspense>
-      </div>
-      <article className="prose prose-quoteless prose-neutral dark:prose-invert">
+      <p className="mt-4 text-sm text-muted">
+        <time dateTime={post.metadata.publishedAt}>
+          {formatDate(post.metadata.publishedAt)}
+        </time>
+        {' · '}
+        {readingMinutes(post.content)} min read
+      </p>
+      <div className="prose prose-quoteless essay mt-10">
         <CustomMDX source={post.content} />
-      </article>
-    </section>
+      </div>
+    </Fade>
   );
-}
-
-let incrementViews = cache(increment);
-
-async function Views({ slug }: { slug: string }) {
-  let views = await getViewsCount();
-  incrementViews(slug);
-  return <ViewCounter allViews={views} slug={slug} />;
 }

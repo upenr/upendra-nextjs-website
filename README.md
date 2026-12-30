@@ -7,6 +7,17 @@
 - **Styling**: [Tailwind CSS](https://tailwindcss.com)
 - **Analytics**: [Vercel Analytics](https://vercel.com/analytics)
 
+## Updating content
+
+- **Essays**: add a `.md` or `.mdx` file to `content/` with `title`, `publishedAt`, `summary` (and optionally `image`) in the frontmatter. The filename becomes the URL: `/blog/<filename>`.
+- **Home and About text, links, contact details**: `content/site.ts`.
+- **Projects**: `content/projects.ts`.
+- Text that starts with `[Placeholder` is shown visibly marked on the page. Replace it with real copy.
+
+## Environment variables
+
+- `ADMIN_EMAIL`: the email of the GitHub account allowed to open `/admin`. Set it in `.env` locally and in the Vercel project settings. If it is missing, nobody can open `/admin`. See `.env.example`.
+
 ## Running Locally
 
 This application requires Node.js v18.17+.
@@ -66,7 +77,3 @@ CREATE TABLE upenr-views (
   count INT NOT NULL
 );
 ```
-
-## Credits
-
-Inspired by leerob.io

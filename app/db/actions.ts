@@ -42,6 +42,7 @@ export async function saveGuestbookEntry(formData: FormData) {
   `;
 
   revalidatePath('/Guestbook');
+  revalidatePath('/about');
 
   let data = await fetch('https://api.resend.com/emails', {
     method: 'POST',

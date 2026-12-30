@@ -4,7 +4,6 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import { TweetComponent } from './tweet';
 import { highlight } from 'sugar-high';
 import React from 'react';
-import { LiveCode } from './sandpack';
 import remarkGfm from "remark-gfm";
 
 function Table({ data }) {
@@ -34,7 +33,7 @@ function CustomLink(props) {
 
   if (href.startsWith('/')) {
     return (
-      <Link href={href} {...props}>
+      <Link href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {props.children}
       </Link>
     );
@@ -45,6 +44,11 @@ function CustomLink(props) {
   }
 
   return <a target="_blank" rel="noopener noreferrer" {...props} />;
+}
+
+function LazyImage(props) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img loading="lazy" decoding="async" {...props} />;
 }
 
 function RoundedImage(props) {
@@ -149,12 +153,14 @@ function createHeading(level) {
 }
 
 let components = {
-  h1: createHeading(1),
+  // Essay titles are the page's <h1>, so markdown # headings render as <h2>.
+  h1: createHeading(2),
   h2: createHeading(2),
   h3: createHeading(3),
   h4: createHeading(4),
   h5: createHeading(5),
   h6: createHeading(6),
+  img: LazyImage,
   Image: RoundedImage,
   a: CustomLink,
   Callout,
@@ -163,7 +169,6 @@ let components = {
   StaticTweet: TweetComponent,
   code: Code,
   Table,
-  LiveCode,
 };
 
 export function CustomMDX(props) {

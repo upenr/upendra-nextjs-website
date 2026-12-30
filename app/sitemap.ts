@@ -1,13 +1,14 @@
 import { getBlogPosts } from 'app/db/blog';
+import { site } from 'content/site';
 
 export default async function sitemap() {
   let blogs = getBlogPosts().map((post) => ({
-    url: `https://upenr.vercel.app/blog/${post.slug}`,
+    url: `${site.url}/blog/${post.slug}`,
     lastModified: post.metadata.publishedAt,
   }));
 
-  let routes = ['', '/blog', '/guestbook', '/work'].map((route) => ({
-    url: `https://upenr.vercel.app${route}`,
+  let routes = ['', '/projects', '/writing', '/about'].map((route) => ({
+    url: `${site.url}${route}`,
     lastModified: new Date().toISOString().split('T')[0],
   }));
 

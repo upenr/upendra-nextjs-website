@@ -15,7 +15,7 @@ Image classification has become one of the key pilot use cases for demonstrating
 
 # Artificial Intelligence
 
-Artificial Intelligence is currently seen as a branch of computer science that deals with making computers perform tasks like visual recognition, speech identification, cognitive decision-making, language translation etc, which are traditionally attributed to human intelligence.
+Artificial Intelligence is currently seen as a branch of computer science that deals with making computers perform tasks like visual recognition, speech identification, cognitive decision-making, language translation etc., which are traditionally attributed to human intelligence.
 
 # Machine Learning
 
@@ -43,7 +43,7 @@ For this demo, I used a container on a VM running Ubuntu on Power ( **ppc64le** 
 
 A Container is a running instance of an image. An image is a template which contains the OS, Software and application code, all bundled in one file. Images are defined using a Dockerfile, which is a list of steps to configure the image. The Dockerfile is built to create an image, and the image is run to get a running container. To run the image, you need to have Docker Engine installed and configured on the VM.
 
-Here is the [Dockerfile](https://github.com/ibmsoe/Dockerfiles/blob/master/powerai-examples/Dockerfile) I used, written by [Indrajit Poddar](https://www.linkedin.com/in/ipoddar). This is taken from [this Github](https://github.com/ibmsoe/Dockerfiles/blob/master/powerai-examples/Dockerfile) page.
+Here is the [Dockerfile](https://github.com/ibmsoe/Dockerfiles/blob/master/powerai-examples/Dockerfile) I used, written by [Indrajit Poddar](https://www.linkedin.com/in/ipoddar). This is taken from [this GitHub](https://github.com/ibmsoe/Dockerfiles/blob/master/powerai-examples/Dockerfile) page.
 
 This builds an image with Jupyter Notebook, iTorch Kernel (we&#39;ll discuss this in the second part) and some base TensorFlow examples.
 
@@ -139,7 +139,7 @@ model_weights, # contains the trained weights
 caffe.TEST) # use test mode (e.g., don’t perform dropout)
 ```
 
-Caffenet’s ‘caffe.io.Transformer’ is used. This is the default transformer used in all examples. It creates a transformed mean value for an image based on the input provided. Caffenet is setup to get input images in the BGR format with values in the range 0 to 255. Transformation to load images with values in the range of 0 to 1 in RGB format, as input needed for Matplotlib, are performed.
+Caffenet’s ‘caffe.io.Transformer’ is used. This is the default transformer used in all examples. It creates a transformed mean value for an image based on the input provided. Caffenet is set up to get input images in the BGR format with values in the range 0 to 255. Transformation to load images with values in the range of 0 to 1 in RGB format, as input needed for Matplotlib, is performed.
 
 ```bash
 # load the mean ImageNet image (as distributed with Caffe) for subtraction

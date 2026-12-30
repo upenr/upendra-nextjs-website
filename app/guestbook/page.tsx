@@ -1,8 +1,5 @@
-import { auth } from 'app/auth';
-import { getGuestbookEntries } from 'app/db/queries';
-import { SignIn, SignOut } from './buttons';
-import { Suspense } from 'react';
-import Form from './form';
+import { Fade, PageTitle } from '../components/ui';
+import { VisitorLog } from './visitor-log';
 
 export const metadata = {
   title: 'Visitor Log',
@@ -11,46 +8,14 @@ export const metadata = {
 
 export default function GuestbookPage() {
   return (
-    <section>
-      <h1 className="font-medium text-2xl mb-8 tracking-tighter">
-        Sign in and enter a comment!
-      </h1>
-      <Suspense>
-        <GuestbookForm />
-        <GuestbookEntries />
-      </Suspense>
-    </section>
-  );
-}
-
-async function GuestbookForm() {
-  let session = await auth();
-
-  return session?.user ? (
     <>
-      <Form />
-      <SignOut />
+      <Fade>
+        <PageTitle>Visitor Log</PageTitle>
+      </Fade>
+      <Fade delay={150} className="mt-12">
+        <p className="mb-6">Sign in and enter a comment!</p>
+        <VisitorLog />
+      </Fade>
     </>
-  ) : (
-    <SignIn />
   );
-}
-
-async function GuestbookEntries() {
-  let entries = await getGuestbookEntries();
-
-  if (entries.length === 0) {
-    return null;
-  }
-
-  return entries.map((entry) => (
-    <div key={entry.id} className="flex flex-col space-y-1 mb-4">
-      <div className="w-full text-sm break-words">
-        <span className="text-neutral-600 dark:text-neutral-400 mr-1">
-          {entry.created_by}:
-        </span>
-        {entry.body}
-      </div>
-    </div>
-  ));
 }

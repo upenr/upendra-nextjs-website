@@ -1,11 +1,17 @@
+import Link from 'next/link';
+
 export default function NotFound() {
   return (
     <section>
-      <h1 className="font-medium text-2xl mb-8 tracking-tighter">
-        Oh no! This page doesn't exist.
+      <h1 className="text-4xl font-semibold tracking-tight">
+        This page doesn&rsquo;t exist.
       </h1>
-      <p>
-        If you expected to see something here, let me know (upundra@gmail.com).
+      <p className="mt-6">
+        If you expected to find something here, head back{' '}
+        <Link href="/" className="link">
+          home
+        </Link>
+        .
       </p>
     </section>
   );

@@ -9,7 +9,9 @@ export const metadata = {
 
 export default async function GuestbookPage() {
   let session = await auth();
-  if (session?.user?.email !== 'upundra@gmail.com') {
+  // ADMIN_EMAIL is set in the environment (never in code). If it is missing, nobody is admin.
+  const adminEmail = process.env.ADMIN_EMAIL;
+  if (!adminEmail || session?.user?.email !== adminEmail) {
     redirect('/');
   }
 

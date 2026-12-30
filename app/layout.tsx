@@ -1,27 +1,21 @@
 import './global.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
-import { Navbar } from './components/nav';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { SandpackCSS } from './blog/[slug]/sandpack';
+import { site } from 'content/site';
+import { Navbar } from './components/nav';
+import { Footer } from './components/footer';
+import { pageMetadata } from './lib/metadata';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://upenr.vercel.app'),
+  metadataBase: new URL(site.url),
   title: {
-    default: 'Upendra Rajan',
-    template: '%s | Upendra Rajan',
+    default: site.name,
+    template: `%s | ${site.name}`,
   },
-  description: 'Developer, writer, and creator.',
-  openGraph: {
-    title: 'Upendra Rajan',
-    description: 'Developer, writer, and creator.',
-    url: 'https://upenr.vercel.app',
-    siteName: 'Upendra Rajan',
-    locale: 'en_US',
-    type: 'website',
-  },
+  ...pageMetadata({}),
   robots: {
     index: true,
     follow: true,
@@ -33,14 +27,18 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  twitter: {
-    title: 'Upendra Rajan',
-    card: 'summary_large_image',
-  },
-  verification: { google: "7K7-tVXyEmqbUSwaobsK1L1sXjv_HDNXR0O6-FoF5AE" },
+  verification: { google: '7K7-tVXyEmqbUSwaobsK1L1sXjv_HDNXR0O6-FoF5AE' },
 };
 
-const cx = (...classes) => classes.filter(Boolean).join(' ');
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fcfcfd' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0c10' },
+  ],
+};
+
+// Runs before first paint so there is no flash of the wrong theme.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.classList.add(t)}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -50,22 +48,26 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cx(
-        'text-black bg-white dark:text-white dark:bg-[#111010]',
-        GeistSans.variable,
-        GeistMono.variable
-      )}
+      suppressHydrationWarning
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
-        <SandpackCSS />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="antialiased max-w-2xl mb-40 flex flex-col md:flex-row mx-4 mt-8 lg:mx-auto">
-        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
+      <body className="bg-bg font-sans text-fg antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-bg focus:px-3 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <div className="mx-auto max-w-5xl px-6 pb-24 sm:px-10">
           <Navbar />
-          {children}
-          <Analytics />
-          <SpeedInsights />
-        </main>
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

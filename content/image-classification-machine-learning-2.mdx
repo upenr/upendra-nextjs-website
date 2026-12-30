@@ -2,7 +2,7 @@
 title: 'Basics of Image Classification in Machine Learning Using Open Source Frameworks in IBM PowerAI (Part 2)'
 publishedAt: '2018-02-23'
 summary: "In the previous article, I introduced machine learning, IBM PowerAI, compared GPU and CPU performances while running image classification programs on the IBM Power platform. In this article, we take a look at how to check the output at any inner layer of a neural network and train a new model by working with Nvidia DIGITS."
-image: '/static/images/machinelearning/image001.png'
+image: '/static/images/machinelearning/image001.jpeg'
 type: 'Blog'
 ---
 ![Image1](/static/images/machinelearning/image001.jpeg)
@@ -11,7 +11,7 @@ Image 1. [IBM Power Systems](https://www.ibm.com/power)
 Introduction
 ============
 
-Image classification has become one of the key pilot cases for demonstrating machine learning. In the previous [article](https://medium.com/machine-learning-with-ibm-powerai-getting-started-with-image-classification-part-1-6219e3c6a9fa), I introduced machine learning, IBM PowerAI, compared GPU and CPU performances while running image classification programs on the IBM Power platform. In this article, let’s take a look at how to check the output at any inner layer of a neural network and train your own model by working with Nvidia DIGITS.
+Image classification has become one of the key pilot cases for demonstrating machine learning. In the previous [article](https://medium.com/machine-learning-with-ibm-powerai-getting-started-with-image-classification-part-1-6219e3c6a9fa), I introduced machine learning, IBM PowerAI, and compared GPU and CPU performances while running image classification programs on the IBM Power platform. In this article, let’s take a look at how to check the output at any inner layer of a neural network and train your own model by working with Nvidia DIGITS.
 
 Observing hidden layer parameters
 =================================
@@ -40,11 +40,11 @@ a. This has the following parameters – batch size, channel dimension, height a
 
 2) `**Net.params**` is a vector of blobs for having weight and bias parameters;
 
-a. Weight indicates the strength of a connection. Weights near zero indicate a good correlation between the input and the ouput.
+a. Weight indicates the strength of a connection. Weights near zero indicate a good correlation between the input and the output.
 
 b. Bias indicates how far off the predictions may be from the real values and is very important in moving the predictions along to the next step.
 
-c. This has the following parameters – output channels, input channels, filter height and filter width for the weights and a one-dimentional output channel for the biases.
+c. This has the following parameters – output channels, input channels, filter height and filter width for the weights and a one-dimensional output channel for the biases.
 
 Let’s attempt to print these.
 ```bash
@@ -172,7 +172,7 @@ Image 7. The top peak here shows the top predicted class, in our case, orangutan
 
 **What is Nvidia DIGITS?**
 
-**Nvidia** Deep Learning GPU Training System (**DIGITS**) is an application that is used to classify images, perform segmentation and object detection tasks. It is a GUI based application that interfaces with Caffe. The download and installation procedure can be found on their website. Stable and other beta versions are also available on Github. DIGITS server is installed in the container that I am using for this demo. Once installed, the GUI can be accessed from port 5000.
+**Nvidia** Deep Learning GPU Training System (**DIGITS**) is an application that is used to classify images, perform segmentation and object detection tasks. It is a GUI based application that interfaces with Caffe. The download and installation procedure can be found on their website. Stable and other beta versions are also available on GitHub. DIGITS server is installed in the container that I am using for this demo. Once installed, the GUI can be accessed from port 5000.
 
 The next step is to download a sample dataset from the web to a directory I created (/DIGITS) in my VM. This dataset is called CIFAR-100. It contains 100 classes of images and each class contains 600 images. There are 500 training images and 100 testing images per class. The 100 classes in the CIFAR-100 are grouped into 20 super-classes. Each image comes with a “fine” label (the class to which it belongs) and a “coarse” label (the super-class to which it belongs).
 
@@ -182,7 +182,7 @@ Here’s a brief explanation of what it contains;
 
 2) Train: This directory contains the images used for training.
 
-3) Train.txt: This file contains a list of mappings between training files to the classes. The labels are positional, i.e. the first label from the labels.txt file is represented by the number 0, the second by number 1 etc.
+3) Train.txt: This file contains a list of mappings between training files and the classes. The labels are positional, i.e. the first label from the labels.txt file is represented by the number 0, the second by number 1 etc.
 
 4) Test: This directory contains the images used for testing the training quality.
 
@@ -231,7 +231,7 @@ When you click on Create, a new job to create the training database is started a
 ![Image9](/static/images/machinelearning/image009.png)
 Image 9. Job status
 
-The status of the jobs involved are shown on the right hand side pane in the image above. Once done, your DIGITS home screen should now show this dataset as being available to use.
+The status of the jobs involved is shown on the right hand side pane in the image above. Once done, your DIGITS home screen should now show this dataset as being available to use.
 
 **Creating a new image classification model**
 =============================================

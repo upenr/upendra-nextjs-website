@@ -15,8 +15,14 @@ const nextConfig = {
   },
   transpilePackages: ['next-mdx-remote'],
   async redirects() {
+    // Old top-level pages now live under the new navigation.
+    const pageRedirects = [
+      { source: '/blog', destination: '/writing', permanent: true },
+      { source: '/work', destination: '/about', permanent: true },
+    ];
+
     if (!process.env.POSTGRES_URL) {
-      return [];
+      return pageRedirects;
     }
 
     let redirects = await sql`
@@ -24,11 +30,14 @@ const nextConfig = {
       FROM upenr_redirects;
     `;
 
-    return redirects.map(({ source, destination, permanent }) => ({
-      source,
-      destination,
-      permanent: !!permanent,
-    }));
+    return [
+      ...pageRedirects,
+      ...redirects.map(({ source, destination, permanent }) => ({
+        source,
+        destination,
+        permanent: !!permanent,
+      })),
+    ];
   },
   headers() {
     return [
